@@ -260,18 +260,18 @@
 
     <div class="section-title">Menu chính</div>
     <section class="menu-list">
-      <a class="menu-btn featured" href="#" target="_blank" rel="noopener">
+      <a id="link-download" class="menu-btn featured" href="#" target="_blank" rel="noopener">
         <div class="btn-left">
-          <div class="btn-icon">🔥</div>
+          <div class="btn-icon">⬇️</div>
           <div>
-            <span class="btn-title">8 Ball Pool VIP</span>
+            <span class="btn-title">Tải 8 Ball Pool VIP</span>
             <span class="btn-desc">Bản mới nhất • Đã tối ưu</span>
           </div>
         </div>
         <span class="btn-tag">HOT</span>
       </a>
 
-      <a class="menu-btn" href="#" target="_blank" rel="noopener">
+      <a id="link-getkey" class="menu-btn" href="#" target="_blank" rel="noopener">
         <div class="btn-left">
           <div class="btn-icon">🔑</div>
           <div>
@@ -281,33 +281,22 @@
         </div>
         <span class="arrow">›</span>
       </a>
-
-      <a class="menu-btn" href="#" target="_blank" rel="noopener">
-        <div class="btn-left">
-          <div class="btn-icon">📖</div>
-          <div>
-            <span class="btn-title">Hướng dẫn cài đặt</span>
-            <span class="btn-desc">Chi tiết từng bước cho điện thoại</span>
-          </div>
-        </div>
-        <span class="arrow">›</span>
-      </a>
     </section>
 
     <div class="section-title">Cộng đồng &amp; Hỗ trợ</div>
     <section class="menu-list">
-      <a class="menu-btn" href="#" target="_blank" rel="noopener">
+      <a id="link-telegram" class="menu-btn" href="https://t.me/bokoten09" target="_blank" rel="noopener">
         <div class="btn-left">
           <div class="btn-icon">✈️</div>
           <div>
             <span class="btn-title">Nhóm Telegram</span>
-            <span class="btn-desc">Cập nhật file &amp; thông báo mới</span>
+            <span class="btn-desc">@bokoten09 • Cập nhật file &amp; thông báo</span>
           </div>
         </div>
         <span class="arrow">›</span>
       </a>
 
-      <a class="menu-btn" href="https://bokoten09.github.io/trang-chu/" target="_blank" rel="noopener">
+      <a id="link-home" class="menu-btn" href="https://bokoten09.github.io/trang-chu/" target="_blank" rel="noopener">
         <div class="btn-left">
           <div class="btn-icon">🏠</div>
           <div>
@@ -320,15 +309,27 @@
     </section>
 
     <footer>
-      © 2026 • 8 Ball Hub • Thiết kế bởi <a href="#">Nguyen Bang</a>
+      © 2026 • 8 Ball Hub • Thiết kế bởi <a href="https://t.me/bokoten09" target="_blank" rel="noopener">Nguyen Bang</a>
     </footer>
   </main>
 
   <script>
+    const LINKS = {
+      download: "https://example.com/8ball-download", // Đổi thành link tải file của bạn
+      getkey: "https://example.com/getkey",           // Đổi thành link getkey của bạn
+      telegram: "https://t.me/bokoten09",
+      home: "https://bokoten09.github.io/trang-chu/"
+    };
+
+    document.getElementById("link-download").href = LINKS.download;
+    document.getElementById("link-getkey").href = LINKS.getkey;
+    document.getElementById("link-telegram").href = LINKS.telegram;
+    document.getElementById("link-home").href = LINKS.home;
+
     function updateClock() {
       const now = new Date();
-      document.getElementById('clock').textContent =
-        now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById("clock").textContent =
+        now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
     }
     updateClock();
     setInterval(updateClock, 1000);
