@@ -1,1 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 BALL POOL • MENU HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: rgba(16, 22, 36, 0.85);
+      --border: rgba(255, 184, 0, 0.25);
+      --accent: #ffb800;
+      --accent-2: #ff5500;
+      --text: #f3f6ff;
+      --muted: #98a2b8;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 184, 0, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(255, 85, 0, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .ball-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3a3f4b, #0b0d12 70%);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px rgba(255, 184, 0, 0.35);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .ball-icon::after {
+      content: "8";
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      color: #090b10;
+      font-weight: 700;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      margin-right: 6px;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin: 20px 0 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Menu Cards */
+    .menu-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255, 184, 0, 0.12), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-btn:active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 184, 0, 0.15);
+    }
+
+    .menu-btn:hover::before {
+      opacity: 1;
+    }
+
+    .menu-btn.featured {
+      border-color: var(--border);
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.16), rgba(16, 22, 36, 0.92));
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .btn-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .btn-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-tag {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #090b10;
+      text-transform: uppercase;
+    }
+
+    .arrow {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="ball-icon"></div>
+      <div class="badge">8 Ball Pool • Official Hub</div>
+      <h1>8 BALL MENU</h1>
+      <p class="subtitle">Cập nhật liên tục • Hỗ trợ iOS &amp; Android</p>
+    </header>
+
+    <div class="status-bar">
+      <span><span class="dot"></span>Trạng thái: <strong>Hoạt động</strong></span>
+      <span id="clock">--:--</span>
+    </div>
+
+    <div class="section-title">Menu chính</div>
+    <section class="menu-list">
+      <a class="menu-btn featured" href="#" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <div class="btn-icon">🔥</div>
+          <div>
+            <span class="btn-title">8 Ball Pool VIP</span>
+            <span class="btn-desc">Bản mới nhất • Đã tối ưu</span>
+          </div>
+        </div>
+        <span class="btn-tag">HOT</span>
+      </a>
+
+      <a class="menu-btn" href="#" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <div class="btn-icon">🔑</div>
+          <div>
+            <span class="btn-title">Lấy Key</span>
+            <span class="btn-desc">Vượt link nhận key kích hoạt</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="menu-btn" href="#" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <div class="btn-icon">📖</div>
+          <div>
+            <span class="btn-title">Hướng dẫn cài đặt</span>
+            <span class="btn-desc">Chi tiết từng bước cho điện thoại</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <div class="section-title">Cộng đồng &amp; Hỗ trợ</div>
+    <section class="menu-list">
+      <a class="menu-btn" href="#" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <div class="btn-icon">✈️</div>
+          <div>
+            <span class="btn-title">Nhóm Telegram</span>
+            <span class="btn-desc">Cập nhật file &amp; thông báo mới</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="menu-btn" href="https://bokoten09.github.io/trang-chu/" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <div class="btn-icon">🏠</div>
+          <div>
+            <span class="btn-title">Quay về Trang Chủ</span>
+            <span class="btn-desc">Menu tổng hợp các game khác</span>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <footer>
+      © 2026 • 8 Ball Hub • Thiết kế bởi <a href="#">Nguyen Bang</a>
+    </footer>
+  </main>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
