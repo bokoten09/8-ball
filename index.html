@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8 BALL POOL • MENU HUB</title>
+  <title>Nguyen Bang • 8 Ball Pool</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07090f;
-      --card: rgba(16, 22, 36, 0.85);
-      --border: rgba(255, 184, 0, 0.25);
-      --accent: #ffb800;
-      --accent-2: #ff5500;
-      --text: #f3f6ff;
-      --muted: #98a2b8;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0ea5e9;
+      --accent-soft: #e6f7ee;
+      --accent-border: #bbf7d0;
     }
 
     * {
@@ -27,116 +28,165 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 10%, rgba(255, 184, 0, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 90%, rgba(255, 85, 0, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08), transparent 45%),
         var(--bg);
       color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: 28px 16px 48px;
+      padding: 18px 16px 44px;
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    /* Header */
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .home-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* Hero */
     .hero {
       text-align: center;
       margin-bottom: 24px;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 184, 0, 0.12);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+    .avatar-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #f59e0b, #0ea5e9);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
 
-    .ball-icon {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 12px;
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #3a3f4b, #0b0d12 70%);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 28px rgba(255, 184, 0, 0.35);
+      background: radial-gradient(circle at 35% 30%, #2a2f3a, #090b10 72%);
+      color: #fbbf24;
       display: grid;
       place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      overflow: hidden;
       position: relative;
     }
 
-    .ball-icon::after {
-      content: "8";
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #fff;
-      color: #090b10;
-      font-weight: 700;
-      font-size: 20px;
-      display: grid;
-      place-items: center;
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
 
-    h1 {
+    .avatar-inner.has-img img {
+      display: block;
+    }
+
+    .avatar-inner.has-img span {
+      display: none;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #e9eef3;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       font-size: 32px;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #fff, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #0f172a;
+      line-height: 1.15;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    /* Status bar */
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      margin-bottom: 18px;
-      font-size: 13px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
+    .verified {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      margin-right: 6px;
+      background: #1d9bf0;
+      color: #fff;
+      font-size: 13px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    /* Section title */
+    .mode-label {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #0f766e;
+    }
+
+    /* Menu list */
     .section-title {
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.2px;
-      color: var(--accent);
-      margin: 20px 0 10px;
-      padding-left: 8px;
-      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      margin: 18px 0 10px;
+      padding-left: 4px;
     }
 
-    /* Menu Cards */
     .menu-list {
       display: grid;
       gap: 12px;
@@ -147,57 +197,42 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 16px;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       color: var(--text);
       text-decoration: none;
-      transition: all 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .menu-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(255, 184, 0, 0.12), transparent);
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .menu-btn:hover,
     .menu-btn:active {
-      border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(255, 184, 0, 0.15);
-    }
-
-    .menu-btn:hover::before {
-      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(14, 165, 233, 0.12);
     }
 
     .menu-btn.featured {
-      border-color: var(--border);
-      background: linear-gradient(135deg, rgba(255, 184, 0, 0.16), rgba(16, 22, 36, 0.92));
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffbeb, #ffffff 65%);
     }
 
     .btn-left {
       display: flex;
       align-items: center;
       gap: 12px;
-      position: relative;
-      z-index: 1;
     }
 
     .btn-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #f1f5f9;
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 19px;
+      flex-shrink: 0;
     }
 
     .btn-title {
@@ -211,26 +246,20 @@
       color: var(--muted);
     }
 
-    .btn-tag {
-      position: relative;
-      z-index: 1;
+    .tag {
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #090b10;
-      text-transform: uppercase;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #0f172a;
     }
 
     .arrow {
-      position: relative;
-      z-index: 1;
       color: var(--muted);
-      font-size: 18px;
+      font-size: 20px;
     }
 
-    /* Footer */
     footer {
       margin-top: 28px;
       text-align: center;
@@ -239,28 +268,44 @@
     }
 
     footer a {
-      color: var(--accent);
+      color: #0284c7;
       text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <header class="hero">
-      <div class="ball-icon"></div>
-      <div class="badge">8 Ball Pool • Official Hub</div>
-      <h1>8 BALL MENU</h1>
-      <p class="subtitle">Cập nhật liên tục • Hỗ trợ iOS &amp; Android</p>
-    </header>
-
-    <div class="status-bar">
-      <span><span class="dot"></span>Trạng thái: <strong>Hoạt động</strong></span>
-      <span id="clock">--:--</span>
+    <div class="topbar">
+      <div class="clock-pill">
+        <span id="clock">--:--:--</span>
+        <span>⛅</span>
+      </div>
+      <a id="top-home" class="home-btn" href="https://bokoten09.github.io/trang-chu/" target="_blank" rel="noopener" title="Trang chủ">🏠</a>
     </div>
+
+    <header class="hero">
+      <div class="avatar-wrap">
+        <div id="avatar-box" class="avatar-inner">
+          <!-- Nếu có ảnh logo riêng, dán URL vào avatarUrl ở script -->
+          <img id="avatar-img" alt="Nguyen Bang" />
+          <span>8 BALL</span>
+        </div>
+      </div>
+
+      <div class="name-chip">Nguyen Bang 👑</div>
+
+      <div class="brand-title">
+        <span>Nguyen Bang 👑</span>
+        <span class="verified">✓</span>
+      </div>
+
+      <div class="mode-label">🎱 MENU 8 BALL POOL</div>
+    </header>
 
     <div class="section-title">Menu chính</div>
     <section class="menu-list">
-      <a id="link-download" class="menu-btn featured" href="#" target="_blank" rel="noopener">
+      <a id="link-download" class="menu-btn featured" href="https://t.me/bokoten09/24" target="_blank" rel="noopener">
         <div class="btn-left">
           <div class="btn-icon">⬇️</div>
           <div>
@@ -268,10 +313,10 @@
             <span class="btn-desc">Bản mới nhất • Đã tối ưu</span>
           </div>
         </div>
-        <span class="btn-tag">HOT</span>
+        <span class="tag">HOT</span>
       </a>
 
-      <a id="link-getkey" class="menu-btn" href="#" target="_blank" rel="noopener">
+      <a id="link-getkey" class="menu-btn" href="https://web-getkey-all.leminhkhoi03022001.workers.dev/" target="_blank" rel="noopener">
         <div class="btn-left">
           <div class="btn-icon">🔑</div>
           <div>
@@ -309,27 +354,40 @@
     </section>
 
     <footer>
-      © 2026 • 8 Ball Hub • Thiết kế bởi <a href="https://t.me/bokoten09" target="_blank" rel="noopener">Nguyen Bang</a>
+      © 2026 • 8 Ball Hub • <a href="https://t.me/bokoten09" target="_blank" rel="noopener">Nguyen Bang</a>
     </footer>
   </main>
 
   <script>
-    const LINKS = {
-      download: "https://example.com/8ball-download", // Đổi thành link tải file của bạn
-      getkey: "https://example.com/getkey",           // Đổi thành link getkey của bạn
+    const CONFIG = {
+      avatarUrl: "", // Ví dụ: "./avatar.png"
+      download: "https://t.me/bokoten09/24",
+      getkey: "https://web-getkey-all.leminhkhoi03022001.workers.dev/",
       telegram: "https://t.me/bokoten09",
       home: "https://bokoten09.github.io/trang-chu/"
     };
 
-    document.getElementById("link-download").href = LINKS.download;
-    document.getElementById("link-getkey").href = LINKS.getkey;
-    document.getElementById("link-telegram").href = LINKS.telegram;
-    document.getElementById("link-home").href = LINKS.home;
+    if (CONFIG.avatarUrl) {
+      const img = document.getElementById("avatar-img");
+      img.src = CONFIG.avatarUrl;
+      img.onload = () => document.getElementById("avatar-box").classList.add("has-img");
+    }
+
+    document.getElementById("top-home").href = CONFIG.home;
+    document.getElementById("link-download").href = CONFIG.download;
+    document.getElementById("link-getkey").href = CONFIG.getkey;
+    document.getElementById("link-telegram").href = CONFIG.telegram;
+    document.getElementById("link-home").href = CONFIG.home;
 
     function updateClock() {
       const now = new Date();
       document.getElementById("clock").textContent =
-        now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+        now.toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
     }
     updateClock();
     setInterval(updateClock, 1000);
